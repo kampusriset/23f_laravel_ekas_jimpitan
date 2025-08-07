@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use App\Models\AmbilJimpit;
+use Illuminate\Support\Facades\Auth;
+
+class AmbilJimpitController extends Controller
+{
+    public function index()
+    {
+        $data = AmbilJimpit::where('petugas_id', Auth::id())->latest()->get();
+        return view('ambil.index', compact('data'));
+    }
+
+    public function create()
+    {
+        return view('ambil.create');
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'pemilik_rumah' => 'required|string',
+            'nominal' => 'required|integer|min:1',
+        ]);
+
+        AmbilJimpit::create([
+            'petugas_id' => Auth::id(),
+            'tanggal_ambil' => now(),
+            'pemilik_rumah' => $request->pemilik_rumah,
+            'nominal' => $request->nominal,
+        ]);
+
+        return redirect()->route('ambil.index')->with('success', 'Setoran berhasil dicatat!');
+    }
+}

@@ -3,6 +3,8 @@
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlotJimpitController;
+use App\Http\Controllers\AmbilJimpitController;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +33,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/plot-jimpit', [PlotJimpitController::class, 'index'])->name('plot.index');
     Route::get('/plot-jimpit/create', [PlotJimpitController::class, 'create'])->name('plot.create');
     Route::post('/plot-jimpit', [PlotJimpitController::class, 'store'])->name('plot.store');
+
+    Route::get('/ambil-jimpit', [AmbilJimpitController::class, 'index'])->name('ambil.index');
+    Route::get('/ambil-jimpit/create', [AmbilJimpitController::class, 'create'])->name('ambil.create');
+    Route::post('/ambil-jimpit', [AmbilJimpitController::class, 'store'])->name('ambil.store');
+
 });
 
 require __DIR__.'/auth.php';

@@ -19,6 +19,20 @@
                     <x-nav-link :href="route('plot.create')" :active="request()->routeIs('plot.create')">
                         {{ __('Tambah Petugas') }}
                     </x-nav-link>
+
+                    <x-nav-link href="{{ route('ambil.create') }}" :active="request()->routeIs('ambil.create')">
+                        {{ __('Tambah Setoran') }}
+                    </x-nav-link>
+
+                    <x-nav-link href="{{ route('plot.index') }}" :active="request()->routeIs('plot.index')">
+                        {{ __('Jadwal Petugas') }}
+                    </x-nav-link>
+
+                    <x-nav-link href="{{ route('ambil.index') }}" :active="request()->routeIs('ambil.index')">
+                        {{ __('Riwayat Setoran') }}
+                    </x-nav-link>
+
+
                 </div>
 
 
@@ -81,6 +95,14 @@
 
             <x-responsive-nav-link :href="route('plot.create')" :active="request()->routeIs('plot.create')">
                 {{ __('Tambah Petugas') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('ambil.create') }}" :active="request()->routeIs('ambil.create')">
+                {{ __('Tambah Setoran') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('ambil.index') }}" :active="request()->routeIs('ambil.index')">
+                {{ __('Riwayat Setoran') }}
             </x-responsive-nav-link>
         </div>
 

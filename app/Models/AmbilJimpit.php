@@ -11,7 +11,10 @@ class AmbilJimpit extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'petugas_id', 'tanggal_ambil', 'pemilik_rumah', 'nominal'
+        'petugas_id',
+        'tanggal_ambil',
+        'pemilik_rumah',
+        'nominal'
     ];
 
     public function petugas()

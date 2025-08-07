@@ -8,17 +8,17 @@
     <table class="w-full border-collapse">
         <thead>
             <tr>
-                <th>Nama Petugas</th>
-                <th>Hari</th>
-                <th>Ketua</th>
+                <th class="border px-2 py-1">Nama Petugas</th>
+                <th class="border px-2 py-1">Hari</th>
+                <th class="border px-2 py-1">Ketua</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($plots as $plot)
                 <tr>
-                    <td>{{ $plot->petugas->nama_lengkap }}</td>
-                    <td>{{ $plot->nama_hari }}</td>
-                    <td>{{ $plot->is_leader == '1' ? 'Ya' : 'Tidak' }}</td>
+                    <td align="center" class="border px-2 py-1">{{ $plot->petugas->nama_lengkap }}</td>
+                    <td align="center" class="border px-2 py-1">{{ $plot->nama_hari }}</td>
+                    <td align="center" class="border px-2 py-1">{{ $plot->is_leader == '1' ? 'Ya' : 'Tidak' }}</td>
                 </tr>
             @endforeach
         </tbody>
