@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\PlotJimpitController;
 
 /*
 |--------------------------------------------------------------------------
@@ -26,6 +27,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::get('/plot-jimpit', [PlotJimpitController::class, 'index'])->name('plot.index');
+    Route::get('/plot-jimpit/create', [PlotJimpitController::class, 'create'])->name('plot.create');
+    Route::post('/plot-jimpit', [PlotJimpitController::class, 'store'])->name('plot.store');
 });
 
 require __DIR__.'/auth.php';
