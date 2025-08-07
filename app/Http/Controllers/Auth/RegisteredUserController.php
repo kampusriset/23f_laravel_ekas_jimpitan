@@ -12,6 +12,9 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\View\View;
+use App\Models\Petugas;
+
+
 
 class RegisteredUserController extends Controller
 {
@@ -31,20 +34,21 @@ class RegisteredUserController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $request->validate([
-            'name' => ['required', 'string', 'max:255'],
-            'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
+            'username' => ['required', 'string', 'max:20', 'unique:petugas,username'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'nama_lengkap' => ['required', 'string', 'max:50'],
+            'gender' => ['required', 'in:M,F'],
         ]);
 
-        $user = User::create([
-            'name' => $request->name,
-            'email' => $request->email,
+        $petugas = Petugas::create([
+            'username' => $request->username,
             'password' => Hash::make($request->password),
+            'nama_lengkap' => $request->nama_lengkap,
+            'gender' => $request->gender,
+            'is_active' => '1',
         ]);
 
-        event(new Registered($user));
-
-        Auth::login($user);
+        Auth::login($petugas);
 
         return redirect(RouteServiceProvider::HOME);
     }
