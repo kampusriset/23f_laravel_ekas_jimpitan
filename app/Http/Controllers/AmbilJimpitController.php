@@ -24,6 +24,7 @@ class AmbilJimpitController extends Controller
         $request->validate([
             'pemilik_rumah' => 'required|string',
             'nominal' => 'required|integer|min:1',
+            'jenis_satuan' => 'required|in:beras,uang',
         ]);
 
         AmbilJimpit::create([
@@ -31,6 +32,7 @@ class AmbilJimpitController extends Controller
             'tanggal_ambil' => now(),
             'pemilik_rumah' => $request->pemilik_rumah,
             'nominal' => $request->nominal,
+            'jenis_satuan' => $request->jenis_satuan,
         ]);
 
         return redirect()->route('ambil.index')->with('success', 'Setoran berhasil dicatat!');

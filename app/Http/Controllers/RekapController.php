@@ -22,7 +22,8 @@ class RekapController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'nominal' => 'required|integer|min:1',
+            'beras' => 'nullable|integer|min:0',
+            'uang' => 'nullable|integer|min:0',
         ]);
 
         RekapJimpitHarian::create([

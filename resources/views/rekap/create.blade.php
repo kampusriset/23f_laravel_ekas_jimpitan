@@ -5,10 +5,16 @@
         @csrf
 
         <div class="mb-4">
-            <label for="nominal">Total Nominal Hari Ini</label>
-            <input type="number" name="nominal" min="1" required class="w-full">
+            <label for="beras">Jumlah Beras (Kg) — opsional</label>
+            <input type="number" name="beras" class="w-full" min="0">
+        </div>
+
+        <div class="mb-4">
+            <label for="uang">Jumlah Uang (Rp) — opsional</label>
+            <input type="number" name="uang" class="w-full" min="0">
         </div>
 
         <x-primary-button>Simpan Rekap</x-primary-button>
     </form>
+
 </x-app-layout>

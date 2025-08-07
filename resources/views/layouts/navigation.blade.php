@@ -24,6 +24,10 @@
                         {{ __('Tambah Setoran') }}
                     </x-nav-link>
 
+                    <x-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
+                        {{ __('Tambah Rekap') }}
+                    </x-nav-link>
+
                     <x-nav-link href="{{ route('plot.index') }}" :active="request()->routeIs('plot.index')">
                         {{ __('Jadwal Petugas') }}
                     </x-nav-link>
@@ -33,14 +37,11 @@
                     </x-nav-link>
 
                     <x-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
-                        {{ __('Rekap Setoran') }}
+                        {{ __('Daftar Rekap') }}
                     </x-nav-link>
 
 
                 </div>
-
-
-
             </div>
 
             <!-- Settings Dropdown -->
@@ -105,16 +106,20 @@
                 {{ __('Tambah Setoran') }}
             </x-responsive-nav-link>
 
+            <x-responsive-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
+                {{ __('Tambah Rekap') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('plot.index') }}" :active="request()->routeIs('plot.index')">
+                {{ __('Jadwal Petugas') }}
+            </x-responsive-nav-link>
+
             <x-responsive-nav-link href="{{ route('ambil.index') }}" :active="request()->routeIs('ambil.index')">
                 {{ __('Riwayat Setoran') }}
             </x-responsive-nav-link>
 
             <x-responsive-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
-                {{ __('Rekap Setoran') }}
-            </x-responsive-nav-link>
-
-            <x-responsive-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
-                {{ __('cRekap Setoran') }}
+                {{ __('Daftar Rekap') }}
             </x-responsive-nav-link>
         </div>
 

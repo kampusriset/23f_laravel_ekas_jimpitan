@@ -10,15 +10,31 @@
         </div>
 
         <div class="mb-4">
-            <label for="nominal">Nominal (dalam satuan beras/koin)</label>
-            <input type="number" name="nominal" class="w-full" min="1" required>
+            <label for="jenis_satuan">Jenis Satuan</label>
+            <select name="jenis_satuan" id="jenis_satuan" class="w-full border-gray-300 rounded-md" onchange="updatePlaceholder()" required>
+                <option value="beras">Beras (kg)</option>
+                <option value="uang">Uang (Rp)</option>
+            </select>
+        </div>
+
+        <div class="mb-4">
+            <label for="nominal">Nominal</label>
+            <input type="number" name="nominal" id="nominal" class="w-full" min="1" placeholder="Masukkan jumlah" required>
         </div>
 
         <x-primary-button>Simpan</x-primary-button>
 
-        <a href="{{ route('ambil.index') }}"class="inline-flex items-center px-4 py-2 bg-gray-200 dark:bg-gray-700 border border-transparent rounded-md font-semibold text-xs text-black dark:text-white uppercase tracking-widest hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition ease-in-out duration-150 mt-2">
+        <a href="{{ route('ambil.index') }}" class="inline-flex items-center px-4 py-2 bg-gray-200 dark:bg-gray-700 border border-transparent rounded-md font-semibold text-xs text-black dark:text-white uppercase tracking-widest hover:bg-gray-300 dark:hover:bg-gray-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-500 transition ease-in-out duration-150 mt-2">
             Riwayat Setoran
         </a>
-
     </form>
+
+    <script>
+        function updatePlaceholder() {
+            const jenis = document.getElementById('jenis_satuan').value;
+            const nominalInput = document.getElementById('nominal');
+            nominalInput.placeholder = jenis === 'beras' ? 'Contoh: 2 (kg)' : 'Contoh: 5000 (Rp)';
+        }
+        window.onload = updatePlaceholder;
+    </script>
 </x-app-layout>
