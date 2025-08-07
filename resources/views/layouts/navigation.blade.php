@@ -32,6 +32,10 @@
                         {{ __('Riwayat Setoran') }}
                     </x-nav-link>
 
+                    <x-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
+                        {{ __('Rekap Setoran') }}
+                    </x-nav-link>
+
 
                 </div>
 
@@ -103,6 +107,14 @@
 
             <x-responsive-nav-link href="{{ route('ambil.index') }}" :active="request()->routeIs('ambil.index')">
                 {{ __('Riwayat Setoran') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
+                {{ __('Rekap Setoran') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
+                {{ __('cRekap Setoran') }}
             </x-responsive-nav-link>
         </div>
 

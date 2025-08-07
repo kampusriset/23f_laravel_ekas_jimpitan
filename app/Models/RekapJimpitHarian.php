@@ -11,7 +11,9 @@ class RekapJimpitHarian extends Model
     public $timestamps = false;
 
     protected $fillable = [
-        'petugas_id', 'tanggal_rekap', 'nominal'
+        'petugas_id',
+        'tanggal_rekap',
+        'nominal'
     ];
 
     public function petugas()
