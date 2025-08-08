@@ -33,10 +33,13 @@ class RegisteredUserController extends Controller
      */
     public function store(Request $request): RedirectResponse
     {
+
+
+
         $request->validate([
-            'username' => ['required', 'string', 'max:20', 'unique:petugas,username'],
+            'username' => ['required', 'string', 'max:20', 'unique:petugas,username','regex:/^[a-zA-Z0-9_-]+$/'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
-            'nama_lengkap' => ['required', 'string', 'max:50'],
+            'nama_lengkap' => ['required', 'string', 'max:50','regex:/^[a-zA-Z\s]+$/'],
             'gender' => ['required', 'in:M,F'],
         ]);
 

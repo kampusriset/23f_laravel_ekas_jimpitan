@@ -12,6 +12,7 @@
         <thead>
             <tr>
                 <th class="border px-2 py-1">Tanggal</th>
+                <th class="border px-2 py-1">Petugas</th>
                 <th class="border px-2 py-1">Pemilik Rumah</th>
                 <th class="border px-2 py-1">Nominal</th>
                 <th class="border px-2 py-1">Jenis</th>
@@ -23,6 +24,7 @@
 
             <tr>
                 <td align="center" class="border px-2 py-1">{{ $item->tanggal_ambil }}</td>
+                <td align="center" class="border px-2 py-1">{{ $item->petugas->nama_lengkap ?? '-' }}</td>
                 <td align="center" class="border px-2 py-1">{{ $item->pemilik_rumah }}</td>
                 <td align="center" class="border px-2 py-1">{{ $item->nominal }}</td>
                 <td align="center" class="border px-2 py-1">{{ $item->jenis_satuan }}</td>

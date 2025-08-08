@@ -10,7 +10,7 @@ class RekapController extends Controller
 {
     public function index()
     {
-        $rekaps = RekapJimpitHarian::where('petugas_id', Auth::id())->latest()->get();
+        $rekaps = RekapJimpitHarian::with('petugas')->latest()->get();
         return view('rekap.index', compact('rekaps'));
     }
 

@@ -10,7 +10,7 @@ class AmbilJimpitController extends Controller
 {
     public function index()
     {
-        $data = AmbilJimpit::where('petugas_id', Auth::id())->latest()->get();
+        $data = AmbilJimpit::with('petugas')->latest()->get();
         return view('ambil.index', compact('data'));
     }
 
@@ -21,7 +21,7 @@ class AmbilJimpitController extends Controller
 
     public function store(Request $request)
     {
-        
+
 
         $request->validate([
             'pemilik_rumah' => 'required|string',

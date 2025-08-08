@@ -2,13 +2,24 @@
     <form method="POST" action="{{ route('register') }}">
         @csrf
 
+        <!-- Tambahkan setelah form tag -->
+        @if ($errors->any())
+            <div class="alert alert-danger">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li style="color: red;">{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
         <!-- Username -->
         <div class="mt-4">
             <label for="username">Username</label>
             <input id="username" class="block mt-1 w-full" type="text" name="username" required autofocus />
         </div>
 
-        <!-- Nama Lengkap -->
+        <!-- Nama -->
         <div class="mt-4">
             <label for="nama_lengkap">Nama Lengkap</label>
             <input id="nama_lengkap" class="block mt-1 w-full" type="text" name="nama_lengkap" required />
@@ -23,13 +34,13 @@
             </select>
         </div>
 
-        <!-- Password -->
+        <!-- Pass -->
         <div class="mt-4">
             <label for="password">Password</label>
             <input id="password" class="block mt-1 w-full" type="password" name="password" required />
         </div>
 
-        <!-- Confirm Password -->
+        <!-- Konfir Pass -->
         <div class="mt-4">
             <label for="password_confirmation">Confirm Password</label>
             <input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required />
@@ -45,4 +56,5 @@
             </x-primary-button>
         </div>
     </form>
+
 </x-guest-layout>

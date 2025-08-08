@@ -33,7 +33,7 @@
                     </x-nav-link>
 
                     <x-nav-link href="{{ route('ambil.index') }}" :active="request()->routeIs('ambil.index')">
-                        {{ __('Riwayat Setoran') }}
+                        {{ __('Daftar Setoran') }}
                     </x-nav-link>
 
                     <x-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
@@ -115,7 +115,7 @@
             </x-responsive-nav-link>
 
             <x-responsive-nav-link href="{{ route('ambil.index') }}" :active="request()->routeIs('ambil.index')">
-                {{ __('Riwayat Setoran') }}
+                {{ __('Daftar Setoran') }}
             </x-responsive-nav-link>
 
             <x-responsive-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">

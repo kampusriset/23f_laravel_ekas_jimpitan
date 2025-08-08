@@ -9,12 +9,17 @@ class Petugas extends Authenticatable
 {
     protected $table = 'petugas';
     protected $primaryKey = 'id_petugas';
+    public $timestamps = true;
 
     protected $fillable = [
         'username', 'password', 'is_active', 'nama_lengkap', 'gender'
     ];
 
     protected $hidden = ['password'];
+
+    protected $casts = [
+        'password' => 'hashed',
+    ];
 
     public function plots()
     {

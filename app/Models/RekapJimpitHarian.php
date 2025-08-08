@@ -20,6 +20,6 @@ class RekapJimpitHarian extends Model
 
     public function petugas()
     {
-        return $this->belongsTo(Petugas::class, 'petugas_id');
+        return $this->belongsTo(Petugas::class, 'petugas_id', 'id_petugas');
     }
 }
