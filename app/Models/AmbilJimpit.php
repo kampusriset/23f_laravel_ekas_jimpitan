@@ -14,7 +14,8 @@ class AmbilJimpit extends Model
         'petugas_id',
         'tanggal_ambil',
         'pemilik_rumah',
-        'nominal'
+        'nominal',
+        'jenis_satuan'
     ];
 
     public function petugas()

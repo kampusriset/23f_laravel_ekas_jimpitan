@@ -5,7 +5,8 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlotJimpitController;
 use App\Http\Controllers\AmbilJimpitController;
 use App\Http\Controllers\RekapController;
-
+use App\Models\AmbilJimpit;
+use Illuminate\Routing\Route as RoutingRoute;
 
 /*
 |--------------------------------------------------------------------------
@@ -42,6 +43,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/rekap', [RekapController::class, 'index'])->name('rekap.index');
     Route::get('/rekap/create', [RekapController::class, 'create'])->name('rekap.create');
     Route::post('/rekap', [RekapController::class, 'store'])->name('rekap.store');
+
+    Route::get('/ambil-jimpit/{id}/edit', [AmbilJimpitController::class, 'edit'])->name('ambil.edit');
+    Route::put('/ambil-jimpit/{id}', [AmbilJimpitController::class, 'update'])->name('ambil.update');
+    Route::delete('/ambil-jimpit/{id}', [AmbilJimpitController::class, 'destroy'])->name('ambil.destroy');
 
 });
 

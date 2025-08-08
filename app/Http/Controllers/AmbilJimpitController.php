@@ -21,6 +21,8 @@ class AmbilJimpitController extends Controller
 
     public function store(Request $request)
     {
+        
+
         $request->validate([
             'pemilik_rumah' => 'required|string',
             'nominal' => 'required|integer|min:1',
@@ -37,4 +39,39 @@ class AmbilJimpitController extends Controller
 
         return redirect()->route('ambil.index')->with('success', 'Setoran berhasil dicatat!');
     }
+
+    public function edit($id)
+    {
+        $data = AmbilJimpit::findOrFail($id);
+        return view('ambil.edit', compact('data'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'pemilik_rumah' => 'required|string',
+            'nominal' => 'required|integer|min:1',
+            'jenis_satuan' => 'required|in:beras,uang',
+        ]);
+
+        $data = AmbilJimpit::findOrFail($id);
+        $data->update([
+            'pemilik_rumah' => $request->pemilik_rumah,
+            'nominal' => $request->nominal,
+            'jenis_satuan' => $request->jenis_satuan,
+        ]);
+
+        return redirect()->route('ambil.index')->with('success', 'Data berhasil di-Update!');
+
+    }
+
+    public function destroy($id)
+    {
+        $data = AmbilJimpit::findOrFail($id);
+        $data->delete();
+
+        return redirect()->route('ambil.index')->with('success', 'Data berhasil di-Hapus!');
+    }
+
+
 }
