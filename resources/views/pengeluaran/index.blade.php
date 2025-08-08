@@ -1,0 +1,38 @@
+<x-app-layout>
+    <h2 class="text-xl font-bold mb-4">Daftar Pengeluaran</h2>
+
+    @if (session('success'))
+        <div class="text-green-600 mb-4">{{ session('success') }}</div>
+    @endif
+
+    <a href="{{ route('pengeluaran.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded">+ Tambah Pengeluaran</a>
+
+    <table class="w-full mt-4 border-collapse">
+        <thead>
+            <tr>
+                <th class="border px-2 py-1">Tanggal</th>
+                <th class="border px-2 py-1">Kategori</th>
+                <th class="border px-2 py-1">Jumlah</th>
+                <th class="border px-2 py-1">Satuan</th>
+                <th class="border px-2 py-1">Keterangan</th>
+                <th class="border px-2 py-1">Petugas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($data as $item)
+                <tr>
+                    <td class="border px-2 py-1">{{ \Carbon\Carbon::parse($item->tanggal_pengeluaran)->format('d/m/Y') }}</td>
+                    <td class="border px-2 py-1">{{ $item->kategori }}</td>
+                    <td class="border px-2 py-1">{{ $item->jumlah ?? 'null' }}</td>
+                    <td class="border px-2 py-1">{{ $item->satuan ?? '-' }}</td>
+                    <td class="border px-2 py-1">{{ $item->keterangan ?? '-' }}</td>
+                    <td class="border px-2 py-1">{{ $item->petugas->nama_lengkap ?? '-' }}</td>
+                </tr>
+            @empty
+                <tr>
+                    <td colspan="6" class="text-center py-2">Belum ada data pengeluaran</td>
+                </tr>
+            @endforelse
+        </tbody>
+    </table>
+</x-app-layout>

@@ -4,6 +4,7 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PlotJimpitController;
 use App\Http\Controllers\AmbilJimpitController;
+use App\Http\Controllers\PengeluaranController;
 use App\Http\Controllers\RekapController;
 use App\Models\AmbilJimpit;
 use Illuminate\Routing\Route as RoutingRoute;
@@ -52,6 +53,9 @@ Route::middleware('auth')->group(function () {
     Route::put('/rekap{id}', [RekapController::class, 'update'])->name('rekap.update');
     Route::delete('/rekap/{id}', [RekapController::class, 'destroy'])->name('rekap.destroy');
 
+    Route::get('/pengeluaran', [PengeluaranController::class, 'index'])->name('pengeluaran.index');
+    Route::get('/pengeluaran/create', [PengeluaranController::class, 'create'])->name('pengeluaran.create');
+    Route::post('/pengeluaran', [PengeluaranController::class, 'store'])->name('pengeluaran.store');
 });
 
 require __DIR__.'/auth.php';
