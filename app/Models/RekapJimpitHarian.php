@@ -13,7 +13,9 @@ class RekapJimpitHarian extends Model
     protected $fillable = [
         'petugas_id',
         'tanggal_rekap',
-        'nominal'
+        'nominal',
+        'beras',
+        'uang',
     ];
 
     public function petugas()

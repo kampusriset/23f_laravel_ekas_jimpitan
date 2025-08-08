@@ -5,6 +5,11 @@
         @csrf
 
         <div class="mb-4">
+            <label for="tanggal_rekap">Tanggal (Hari/Bulan/Tahun):</label>
+            <input type="date" name="tanggal_rekap" class="w-full" required>
+        </div>
+
+        <div class="mb-4">
             <label for="beras">Jumlah Beras (Kg) — opsional</label>
             <input type="number" name="beras" class="w-full" min="0">
         </div>

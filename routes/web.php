@@ -48,6 +48,10 @@ Route::middleware('auth')->group(function () {
     Route::put('/ambil-jimpit/{id}', [AmbilJimpitController::class, 'update'])->name('ambil.update');
     Route::delete('/ambil-jimpit/{id}', [AmbilJimpitController::class, 'destroy'])->name('ambil.destroy');
 
+    Route::get('/rekap/{id}/edit', [RekapController::class, 'edit'])->name('rekap.edit');
+    Route::put('/rekap{id}', [RekapController::class, 'update'])->name('rekap.update');
+    Route::delete('/rekap/{id}', [RekapController::class, 'destroy'])->name('rekap.destroy');
+
 });
 
 require __DIR__.'/auth.php';
