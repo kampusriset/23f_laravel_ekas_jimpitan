@@ -16,17 +16,17 @@
                         {{ __('Dashboard') }}
                     </x-nav-link>
 
-                    <x-nav-link :href="route('plot.create')" :active="request()->routeIs('plot.create')">
+                    {{-- <x-nav-link href="route('plot.create')" :active="request()->routeIs('plot.create')">
                         {{ __('Tambah Petugas') }}
-                    </x-nav-link>
+                    </x-nav-link> --}}
 
-                    <x-nav-link href="{{ route('ambil.create') }}" :active="request()->routeIs('ambil.create')">
+                    {{-- <x-nav-link href="{{ route('ambil.create') }}" :active="request()->routeIs('ambil.create')">
                         {{ __('Tambah Setoran') }}
-                    </x-nav-link>
+                    </x-nav-link> --}}
 
-                    <x-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
+                    {{-- <x-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
                         {{ __('Tambah Rekap') }}
-                    </x-nav-link>
+                    </x-nav-link> --}}
 
                     <x-nav-link href="{{ route('plot.index') }}" :active="request()->routeIs('plot.index')">
                         {{ __('Jadwal Petugas') }}
@@ -102,17 +102,17 @@
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link :href="route('plot.create')" :active="request()->routeIs('plot.create')">
+            {{-- <x-responsive-nav-link href="route('plot.create')" :active="request()->routeIs('plot.create')">
                 {{ __('Tambah Petugas') }}
-            </x-responsive-nav-link>
+            </x-responsive-nav-link> --}}
 
-            <x-responsive-nav-link href="{{ route('ambil.create') }}" :active="request()->routeIs('ambil.create')">
+            {{-- <x-responsive-nav-link href="{{ route('ambil.create') }}" :active="request()->routeIs('ambil.create')">
                 {{ __('Tambah Setoran') }}
-            </x-responsive-nav-link>
+            </x-responsive-nav-link> --}}
 
-            <x-responsive-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
+            {{-- <x-responsive-nav-link href="{{ route('rekap.create') }}" :active="request()->routeIs('rekap.create')">
                 {{ __('Tambah Rekap') }}
-            </x-responsive-nav-link>
+            </x-responsive-nav-link> --}}
 
             <x-responsive-nav-link href="{{ route('plot.index') }}" :active="request()->routeIs('plot.index')">
                 {{ __('Jadwal Petugas') }}

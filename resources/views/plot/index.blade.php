@@ -1,9 +1,14 @@
 <x-app-layout>
-    <h2 class="text-xl font-semibold mb-4">Daftar Plot Jimpitan</h2>
+    <div class="mb-4">
+        <h2 class="text-xl font-semibold mb-4">Daftar Plot Jimpitan</h2>
+        <a href="{{ route('plot.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded">Tambah Jadwal</a>
+    </div>
 
     @if (session('success'))
         <div class="mb-4 text-green-600">{{ session('success') }}</div>
     @endif
+
+
 
     <table class="w-full border-collapse">
         <thead>

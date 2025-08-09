@@ -1,11 +1,14 @@
 <x-app-layout>
-    <h2 class="text-xl font-bold mb-4">Daftar Pengeluaran</h2>
+
+    <div class="mb-4">
+        <h2 class="text-xl font-bold mb-4">Daftar Pengeluaran</h2>
+        <a href="{{ route('pengeluaran.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded">Tambah Pengeluaran</a>
+    </div>
 
     @if (session('success'))
         <div class="text-green-600 mb-4">{{ session('success') }}</div>
     @endif
 
-    <a href="{{ route('pengeluaran.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded">+ Tambah Pengeluaran</a>
 
     <table class="w-full mt-4 border-collapse">
         <thead>
