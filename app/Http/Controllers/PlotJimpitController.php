@@ -37,5 +37,40 @@ class PlotJimpitController extends Controller
 
         return redirect()->route('plot.index')->with('success', 'Jadwal berhasil ditambahkan!');
     }
+
+    public function edit($id)
+    {
+        $data = PlotJimpit::findOrFail($id);
+        $petugas = Petugas::all();
+        return view('plot.edit', compact('data', 'petugas'));
+    }
+    
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'petugas_id' => 'required|exists:petugas,id_petugas',
+            'nama_hari' => 'required|string',
+            'is_leader' => 'required|in:0,1',
+        ]);
+    
+        $data = PlotJimpit::findOrFail($id);
+        $data->update([
+            'petugas_id' => $request->petugas_id,
+            'nama_hari' => $request->nama_hari,
+            'is_leader' => $request->is_leader,
+        ]);
+    
+        return redirect()->route('plot.index')->with('success', 'Jadwal berhasil diperbarui!');
+    }
+    
+    public function destroy($id)
+    {
+        $data = PlotJimpit::findOrFail($id);
+        $data->delete();
+    
+        return redirect()->route('plot.index')->with('success', 'Jadwal berhasil dihapus!');
+    }
+
+
 }
 

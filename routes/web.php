@@ -60,6 +60,11 @@ Route::middleware('auth')->group(function () {
     Route::get('/pengeluaran/{id}/edit', [PengeluaranController::class, 'edit'])->name('pengeluaran.edit');
     Route::put('/pengeluaran/{id}', [PengeluaranController::class, 'update'])->name('pengeluaran.update');
     Route::delete('/pengeluaran/{id}', [PengeluaranController::class, 'destroy'])->name('pengeluaran.destroy');
+
+    Route::get('/plot-jimpit/{id}/edit', [PlotJimpitController::class, 'edit'])->name('plot.edit');
+    Route::put('/plot-jimpit/{id}', [PlotJimpitController::class, 'update'])->name('plot.update');
+    Route::delete('/plot-jimpit/{id}', [PlotJimpitController::class, 'destroy'])->name('plot.destroy');
+
 });
 
 require __DIR__.'/auth.php';

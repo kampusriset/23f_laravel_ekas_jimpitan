@@ -32,11 +32,11 @@
                     <td class="border px-2 py-1">{{ $item->keterangan ?? '-' }}</td>
                     <td class="border px-2 py-1">{{ $item->petugas->nama_lengkap ?? '-' }}</td>
                     <td class="border px-2 py-1 text-center">
-                        <a href="{{ route('pengeluaran.edit', $item->id_pengeluaran) }}" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</a>
-                        <form action="{{ route('pengeluaran.destroy', $item->id_pengeluaran) }}" method="POST" style="display:inline-block;">
+                        <a href="{{ route('pengeluaran.edit', $item->id_pengeluaran) }}" class="text-blue-500 hover:underline">Edit</a>
+                            <form action="{{ route('pengeluaran.destroy', $item->id_pengeluaran) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus data ini?')">
                             @csrf
                             @method('DELETE')
-                            <button type="submit" onclick="return confirm('Yakin mau hapus?')" class="bg-red-500 text-white px-2 py-1 rounded">Hapus</button>
+                            <button type="submit" class="text-red-500 hover:underline">Hapus</button>
                         </form>
                     </td>
                 </tr>
