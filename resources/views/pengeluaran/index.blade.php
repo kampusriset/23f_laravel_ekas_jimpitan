@@ -19,6 +19,7 @@
                 <th class="border px-2 py-1">Satuan</th>
                 <th class="border px-2 py-1">Keterangan</th>
                 <th class="border px-2 py-1">Petugas</th>
+                <th class="border px-2 py-1">Aksi</th>
             </tr>
         </thead>
         <tbody>
@@ -30,6 +31,14 @@
                     <td class="border px-2 py-1">{{ $item->satuan ?? '-' }}</td>
                     <td class="border px-2 py-1">{{ $item->keterangan ?? '-' }}</td>
                     <td class="border px-2 py-1">{{ $item->petugas->nama_lengkap ?? '-' }}</td>
+                    <td class="border px-2 py-1 text-center">
+                        <a href="{{ route('pengeluaran.edit', $item->id_pengeluaran) }}" class="bg-yellow-500 text-white px-2 py-1 rounded">Edit</a>
+                        <form action="{{ route('pengeluaran.destroy', $item->id_pengeluaran) }}" method="POST" style="display:inline-block;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Yakin mau hapus?')" class="bg-red-500 text-white px-2 py-1 rounded">Hapus</button>
+                        </form>
+                    </td>
                 </tr>
             @empty
                 <tr>
