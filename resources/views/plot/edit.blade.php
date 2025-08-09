@@ -28,7 +28,7 @@
             </select>
         </div>
         <div class="mb-4">
-            <label>Ketua?</label>
+            <label>Sebagai Ketua</label>
             <select name="is_leader" class="w-full">
                 <option value="1" {{ $data->is_leader == 1 ? 'selected' : '' }}>Ya</option>
                 <option value="0" {{ $data->is_leader == 0 ? 'selected' : '' }}>Tidak</option>
