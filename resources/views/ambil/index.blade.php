@@ -3,6 +3,7 @@
         <h2 class="text-xl font-bold mb-4">Riwayat Setoran Jimpit</h2>
         <a href="{{ route('ambil.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded">Tambah Setoran</a>
     </div>
+    
     @if (session('success'))
         <div class="text-green-600 mb-4">{{ session('success') }}</div>
     @endif

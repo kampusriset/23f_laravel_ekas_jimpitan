@@ -16,7 +16,7 @@
                 <th class="border px-2 py-1">Tanggal</th>
                 <th class="border px-2 py-1">Kategori</th>
                 <th class="border px-2 py-1">Jumlah</th>
-                <th class="border px-2 py-1">Satuan</th>
+                {{-- <th class="border px-2 py-1">Satuan</th> --}}
                 <th class="border px-2 py-1">Keterangan</th>
                 <th class="border px-2 py-1">Petugas</th>
                 <th class="border px-2 py-1">Aksi</th>
@@ -25,12 +25,12 @@
         <tbody>
             @forelse ($data as $item)
                 <tr>
-                    <td class="border px-2 py-1">{{ \Carbon\Carbon::parse($item->tanggal_pengeluaran)->format('d/m/Y') }}</td>
-                    <td class="border px-2 py-1">{{ $item->kategori }}</td>
-                    <td class="border px-2 py-1">{{ $item->jumlah ?? 'null' }}</td>
-                    <td class="border px-2 py-1">{{ $item->satuan ?? '-' }}</td>
-                    <td class="border px-2 py-1">{{ $item->keterangan ?? '-' }}</td>
-                    <td class="border px-2 py-1">{{ $item->petugas->nama_lengkap ?? '-' }}</td>
+                    <td class="text-center border px-2 py-1">{{ \Carbon\Carbon::parse($item->tanggal_pengeluaran)->format('d/m/Y') }}</td>
+                    <td class="text-center border px-2 py-1">{{ $item->kategori }}</td>
+                    <td class="text-center border px-2 py-1">{{ $item->jumlah ?? 'null' }}</td>
+                    {{-- <td class="text-center border px-2 py-1">{{ $item->satuan ?? '-' }}</td> --}}
+                    <td class="text-center border px-2 py-1">{{ $item->keterangan ?? '-' }}</td>
+                    <td class="text-center border px-2 py-1">{{ $item->petugas->nama_lengkap ?? '-' }}</td>
                     <td class="border px-2 py-1 text-center">
                         <a href="{{ route('pengeluaran.edit', $item->id_pengeluaran) }}" class="text-blue-500 hover:underline">Edit</a>
                             <form action="{{ route('pengeluaran.destroy', $item->id_pengeluaran) }}" method="POST" class="inline-block" onsubmit="return confirm('Yakin ingin menghapus data ini?')">

@@ -22,10 +22,10 @@
             <input type="number" name="jumlah" class="w-full" min="0">
         </div>
 
-        <div class="mb-4">
+        {{-- <div class="mb-4">
             <label>Satuan (Kg / Rp)</label>
             <input type="text" name="satuan" class="w-full">
-        </div>
+        </div> --}}
 
         <div class="mb-4">
             <label>Keterangan</label>

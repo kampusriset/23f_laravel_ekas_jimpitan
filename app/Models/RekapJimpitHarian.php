@@ -16,10 +16,25 @@ class RekapJimpitHarian extends Model
         'nominal',
         'beras',
         'uang',
+        'total_uang',
+        'total_beras',
+        'pengeluaran_uang',
+        'pengeluaran_beras',
+        'keterangan'
     ];
 
     public function petugas()
     {
         return $this->belongsTo(Petugas::class, 'petugas_id', 'id_petugas');
+    }
+
+    public function getJenisTransaksiAttribute()
+    {
+        if ($this->total_uang > 0 || $this->total_beras > 0) {
+            return 'pemasukan';
+        } elseif ($this->pengeluaran_uang > 0 || $this->pengeluaran_beras > 0) {
+            return 'pengeluaran';
+        }
+        return 'tidak diketahui';
     }
 }

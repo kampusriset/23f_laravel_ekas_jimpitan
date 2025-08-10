@@ -36,12 +36,12 @@
                         {{ __('Daftar Setoran') }}
                     </x-nav-link>
 
-                    <x-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
-                        {{ __('Daftar Rekap') }}
-                    </x-nav-link>
-
                     <x-nav-link href="{{ route('pengeluaran.index') }}" :active="request()->routeIs('pengeluaran.index')">
                         {{ __('Daftar Pengeluaran') }}
+                    </x-nav-link>
+
+                    <x-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
+                        {{ __('Daftar Rekap') }}
                     </x-nav-link>
 
 
@@ -122,12 +122,12 @@
                 {{ __('Daftar Setoran') }}
             </x-responsive-nav-link>
 
-            <x-responsive-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
-                {{ __('Daftar Rekap') }}
-            </x-responsive-nav-link>
-
             <x-responsive-nav-link href="{{ route('pengeluaran.index') }}" :active="request()->routeIs('pengeluaran.index')">
                 {{ __('Daftar Pengeluaran') }}
+            </x-responsive-nav-link>
+
+            <x-responsive-nav-link href="{{ route('rekap.index') }}" :active="request()->routeIs('rekap.index')">
+                {{ __('Daftar Rekap') }}
             </x-responsive-nav-link>
         </div>
 

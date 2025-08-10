@@ -65,6 +65,8 @@ Route::middleware('auth')->group(function () {
     Route::put('/plot-jimpit/{id}', [PlotJimpitController::class, 'update'])->name('plot.update');
     Route::delete('/plot-jimpit/{id}', [PlotJimpitController::class, 'destroy'])->name('plot.destroy');
 
+    Route::get('/rekap/chart', [RekapController::class, 'chart'])->name('rekap.chart');
+    
 });
 
 require __DIR__.'/auth.php';
